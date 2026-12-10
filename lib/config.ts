@@ -19,7 +19,7 @@ export const siteConfig = {
     facebook: null,
     instagram: null,
     tiktok: null,
-    rumble: 820,
+    rumble: 850,
     truth: 80,
   },
   socials: [
