@@ -17,16 +17,46 @@ export const revalidate = 900;
 export default async function HomePage() {
   const [videos, audience] = await Promise.all([getYoutubeVideos(), getAudienceStats()]);
   const canonical = siteConfig.url;
+  const orgId = `${canonical}/#organization`;
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: canonical,
-    email: siteConfig.email,
-    description: "Independent news and political commentary from UnwokeThoughts.",
-    sameAs: siteConfig.socials.map((social) => social.url),
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": orgId,
+        name: siteConfig.name,
+        url: `${canonical}/`,
+        logo: `${canonical}/icon.png`,
+        email: siteConfig.email,
+        description: "Independent news and political commentary from UnwokeThoughts.",
+        sameAs: siteConfig.socials.map((social) => social.url),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${canonical}/#website`,
+        url: `${canonical}/`,
+        name: siteConfig.name,
+        description: "Independent news and political commentary.",
+        inLanguage: "en-US",
+        publisher: { "@id": orgId },
+      },
+      // One VideoObject per video shown on the page (the latest uploads from YouTube).
+      ...videos.videos.map((video) => ({
+        "@type": "VideoObject",
+        "@id": `${video.url}#video`,
+        name: video.title,
+        description: video.description.trim().slice(0, 500) || video.title,
+        thumbnailUrl: [video.thumbnail],
+        uploadDate: video.publishedAt,
+        ...(video.isoDuration ? { duration: video.isoDuration } : {}),
+        url: video.url,
+        ...(video.embeddable ? { embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(video.id)}` } : {}),
+        inLanguage: "en-US",
+        publisher: { "@id": orgId },
+        ...(video.viewCount !== null ? { interactionStatistic: { "@type": "InteractionCounter", interactionType: { "@type": "WatchAction" }, userInteractionCount: video.viewCount } } : {}),
+      })),
+    ],
   };
-
   return <div id="top" className="site-root">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     <div className="announcement-bar"><span className="announcement-square"/><span>UNWOKETHOUGHTS</span><span className="announcement-divider">/</span><span>INDEPENDENT NEWS &amp; POLITICAL COMMENTARY</span><span className="announcement-end">SCROLL TO EXPLORE <ArrowDown size={12}/></span></div>
@@ -109,7 +139,7 @@ export default async function HomePage() {
     </main>
     <footer className="site-footer"><div className="container">
       <div className="footer-top"><div><BrandMark compact/><p>INDEPENDENT NEWS.<br/>UNFILTERED COMMENTARY.</p></div><div className="footer-links"><div><span>EXPLORE</span><a href="#top">Home</a><a href="#watch">Videos</a><a href="#connect">Socials</a></div><div><span>MORE</span><a href="#support">Support</a><a href="#contact">Business</a><a href={siteConfig.youtube} target="_blank" rel="noopener noreferrer">YouTube <ArrowUpRight size={12}/></a></div></div></div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} UNWOKETHOUGHTS. ALL RIGHTS RESERVED.</span><span>INDEPENDENT BY DESIGN. <span className="footer-red-star">✳︎</span></span><a href="https://unwokethoughts.com" rel="canonical">UNWOKETHOUGHTS.COM <ArrowUpRight size={12}/></a></div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} UNWOKETHOUGHTS. ALL RIGHTS RESERVED.</span><span>INDEPENDENT BY DESIGN. <span className="footer-red-star">✳︎</span></span><a href={siteConfig.url}>UNWOKETHOUGHTS.COM <ArrowUpRight size={12}/></a></div>
     </div></footer>
   </div>;
 }

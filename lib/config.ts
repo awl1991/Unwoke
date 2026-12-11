@@ -2,7 +2,7 @@
 export const siteConfig = {
   name: "UnwokeThoughts",
   creator: "Andrew Labunski",
-  url: "https://unwokethoughts.com",
+  url: "https://www.unwokethoughts.com",
   email: "unwoke1.0@gmail.com",
   youtubeChannelId: "UCEu71gCQHrawoAfjFnU0oJw",
   youtube: "https://www.youtube.com/@unwokethoughts",

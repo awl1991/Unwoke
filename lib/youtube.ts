@@ -11,6 +11,8 @@ export type YouTubeVideo = {
   publishedAt: string;
   thumbnail: string;
   duration: string;
+  /** ISO 8601 duration (e.g. PT12M34S) for structured data. */
+  isoDuration: string | null;
   viewCount: number | null;
   likeCount: number | null;
   commentCount: number | null;
@@ -121,6 +123,7 @@ export async function getYoutubeVideos(): Promise<VideoFeed> {
           publishedAt: item.snippet!.publishedAt!,
           thumbnail,
           duration: displayDuration(item.contentDetails?.duration ?? ""),
+          isoDuration: /^P(?:\d+D)?T(?=\d)(?:\d+H)?(?:\d+M)?(?:\d+S)?$/.test(item.contentDetails?.duration ?? "") ? item.contentDetails!.duration! : null,
           viewCount: item.statistics?.viewCount != null && Number.isFinite(parsedCount) ? parsedCount : null,
           likeCount: toCount(item.statistics?.likeCount),
           commentCount: toCount(item.statistics?.commentCount),

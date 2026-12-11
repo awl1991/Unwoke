@@ -38,13 +38,13 @@ function VideoThumbnail({ video, priority = false, className = "" }: { video: Yo
 }
 
 /** Render the actual YouTube player directly in the featured video area. */
-function InlinePlayer({ videoId, title }: { videoId?: string; title: string }) {
+function InlinePlayer({ videoId, title, autoplay = false }: { videoId?: string; title: string; autoplay?: boolean }) {
   // An uploads playlist lets the site show a playable channel feed even before
   // a YouTube API key is configured. With the API, an explicit video ID always
   // targets the most recent public upload instead.
   const uploadsPlaylist = `UU${siteConfig.youtubeChannelId.slice(2)}`;
   const src = videoId
-    ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?playsinline=1&rel=0`
+    ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?playsinline=1&rel=0${autoplay ? "&autoplay=1" : ""}`
     : `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(uploadsPlaylist)}&playsinline=1&rel=0`;
 
   return <div className="feature-player-wrap">
@@ -58,6 +58,19 @@ function InlinePlayer({ videoId, title }: { videoId?: string; title: string }) {
       allowFullScreen
     />
   </div>;
+}
+
+/**
+ * Shows the video thumbnail first and only loads the YouTube player when it is
+ * clicked. This keeps the heavy YouTube iframe out of the initial page load.
+ */
+function LitePlayer({ video }: { video: YouTubeVideo }) {
+  const [playing, setPlaying] = useState(false);
+  if (playing) return <InlinePlayer videoId={video.id} title={`Watch latest UnwokeThoughts video: ${video.title}`} autoplay />;
+  return <button type="button" className="feature-image-button" onClick={() => setPlaying(true)} aria-label={`Play video: ${video.title}`}>
+    <VideoThumbnail video={video} priority className="feature-thumb" />
+    <span className="feature-play"><Play fill="currentColor" size={24} strokeWidth={1.8} /></span>
+  </button>;
 }
 
 export function Videos({ initialFeed, mode = "featured" }: { initialFeed: VideoFeed; mode?: "featured" | "recent" }) {
@@ -86,7 +99,7 @@ export function Videos({ initialFeed, mode = "featured" }: { initialFeed: VideoF
       <div className="feature-topline"><span className="red-dot"/><span>THE LATEST DROP</span><span className="feature-topline-right">FROM THE CHANNEL <ArrowUpRight size={14}/></span></div>
       {latest ? <>
         {latest.embeddable
-          ? <InlinePlayer videoId={latest.id} title={`Watch latest UnwokeThoughts video: ${latest.title}`} />
+          ? <LitePlayer key={latest.id} video={latest} />
           : <a className="feature-image-button" href={latest.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${latest.title} on YouTube (embedding disabled)`}>
               <VideoThumbnail video={latest} priority className="feature-thumb" />
               <span className="feature-play"><Play fill="currentColor" size={24} strokeWidth={1.8} /></span>
