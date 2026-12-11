@@ -142,8 +142,9 @@ export async function getAudienceStats(): Promise<AudienceStats> {
         url: social.url,
         color: social.color,
         label: social.id === "youtube" || social.id === "rumble" ? "Subscribers" : "Followers",
-        count: count ?? manual,
-        source: count != null ? "live" : manual != null ? "manual" : "none",
+        // A number set in config.ts always wins; null means use the live count.
+        count: manual ?? count,
+        source: manual != null ? "manual" : count != null ? "live" : "none",
       };
     }),
   );

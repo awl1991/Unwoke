@@ -12,7 +12,7 @@ import { getYoutubeVideos } from "@/lib/youtube";
 import { getAudienceStats } from "@/lib/social-stats";
 import type { CSSProperties } from "react";
 
-export const revalidate = 900;
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [videos, audience] = await Promise.all([getYoutubeVideos(), getAudienceStats()]);

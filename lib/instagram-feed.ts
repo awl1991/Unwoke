@@ -30,7 +30,7 @@ export async function getInstagramPosts(limit = 6): Promise<InstagramPost[]> {
     const fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp";
     const res = await fetch(
       `https://graph.facebook.com/v21.0/${encodeURIComponent(id)}/media?fields=${fields}&limit=${limit}&access_token=${encodeURIComponent(token)}`,
-      { next: { revalidate: 900 }, signal: AbortSignal.timeout(8000) },
+      { next: { revalidate: 300 }, signal: AbortSignal.timeout(8000) },
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as { data?: RawMedia[] };

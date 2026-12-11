@@ -10,8 +10,8 @@ export const siteConfig = {
   cashApp: "https://cash.app/$awl1991",
   venmo: "https://venmo.com/u/labunski",
   /**
-   * Backup follower counts, shown when a platform can't be read automatically.
-   * Set a number (e.g. 12500) or null to show a "Follow" card instead.
+   * Manual follower counts. A number here always overrides the live count.
+   * Set null to use the live count (or a "Follow" card if none is available).
    */
   audienceFallback: {
     youtube: null,
