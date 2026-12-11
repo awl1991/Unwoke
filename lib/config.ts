@@ -15,12 +15,12 @@ export const siteConfig = {
    */
   audienceFallback: {
     youtube: null,
-    x: 2730,
+    x: null,
     facebook: null,
     instagram: null,
     tiktok: null,
     rumble: null,
-    truth: 80,
+    truth: null,
   },
   socials: [
     {
