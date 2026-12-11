@@ -4,6 +4,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { BrandIcon } from "@/components/brand-icons";
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { Videos } from "@/components/videos";
+import { InstagramFeed } from "@/components/instagram-feed";
 import { ContactForm } from "@/components/contact-form";
 import { BrandStrip } from "@/components/brand-strip";
 import { siteConfig } from "@/lib/config";
@@ -50,6 +51,8 @@ export default async function HomePage() {
       </section>
 
       <Videos initialFeed={videos} mode="recent"/>
+
+      <InstagramFeed />
 
       <section className="ticker-strip" aria-label="Our focus"><div className="ticker-track"><div className="ticker-content"><span>NEWS</span><b>✳︎</b><span>COMMENTARY</span><b>✳︎</b><span>PERSPECTIVE</span><b>✳︎</b><span>CONVERSATION</span><b>✳︎</b><span>UNWOKETHOUGHTS</span><b className="ticker-tail">✳︎</b></div><div className="ticker-content ticker-dup" aria-hidden="true"><span>NEWS</span><b>✳︎</b><span>COMMENTARY</span><b>✳︎</b><span>PERSPECTIVE</span><b>✳︎</b><span>CONVERSATION</span><b>✳︎</b><span>UNWOKETHOUGHTS</span><b className="ticker-tail">✳︎</b></div></div></section>
 
