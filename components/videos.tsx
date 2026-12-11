@@ -30,9 +30,9 @@ function VideoStats({ video, className = "" }: { video: YouTubeVideo; className?
   </div>;
 }
 
-function VideoThumbnail({ video, priority = false, className = "" }: { video: YouTubeVideo; priority?: boolean; className?: string }) {
+function VideoThumbnail({ video, priority = false, className = "", sizes = "(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 650px" }: { video: YouTubeVideo; priority?: boolean; className?: string; sizes?: string }) {
   return <div className={`video-thumb ${className}`}>
-    <Image src={video.thumbnail} alt={`Thumbnail for ${video.title}`} fill sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 650px" priority={priority} className="video-thumb-image" />
+    <Image src={video.thumbnail} alt={`Thumbnail for ${video.title}`} fill sizes={sizes} priority={priority} fetchPriority={priority ? "high" : undefined} className="video-thumb-image" />
     {video.duration && <span className="duration-tag"><Clock3 size={11}/>{video.duration}</span>}
   </div>;
 }
@@ -67,7 +67,7 @@ function InlinePlayer({ videoId, title, autoplay = false }: { videoId?: string; 
 function LitePlayer({ video }: { video: YouTubeVideo }) {
   const [playing, setPlaying] = useState(false);
   if (playing) return <InlinePlayer videoId={video.id} title={`Watch latest UnwokeThoughts video: ${video.title}`} autoplay />;
-  return <button type="button" className="feature-image-button" onClick={() => setPlaying(true)} aria-label={`Play video: ${video.title}`}>
+  return <button type="button" className="feature-image-button" onClick={() => setPlaying(true)} aria-label={`Play video: ${video.title}${video.duration ? ` ${video.duration}` : ""}`}>
     <VideoThumbnail video={video} priority className="feature-thumb" />
     <span className="feature-play"><svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#FF0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
   </button>;
@@ -100,7 +100,7 @@ export function Videos({ initialFeed, mode = "featured" }: { initialFeed: VideoF
       {latest ? <>
         {latest.embeddable
           ? <LitePlayer key={latest.id} video={latest} />
-          : <a className="feature-image-button" href={latest.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${latest.title} on YouTube (embedding disabled)`}>
+          : <a className="feature-image-button" href={latest.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${latest.title} on YouTube (embedding disabled)${latest.duration ? ` ${latest.duration}` : ""}`}>
               <VideoThumbnail video={latest} priority className="feature-thumb" />
               <span className="feature-play"><svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#FF0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
             </a>}
@@ -130,7 +130,7 @@ export function Videos({ initialFeed, mode = "featured" }: { initialFeed: VideoF
           <a className="text-arrow-link" href={siteConfig.youtube + "/videos"} target="_blank" rel="noopener noreferrer">All videos <ArrowUpRight size={17}/></a>
         </div>
         {others.length ? <div className="video-grid">{others.map((video, index) => <a key={video.id} href={video.url} className="mini-video-card" target="_blank" rel="noopener noreferrer">
-          <div className="mini-thumb-wrap"><VideoThumbnail video={video} /><span className="mini-play"><Play fill="currentColor" size={16}/></span></div>
+          <div className="mini-thumb-wrap"><VideoThumbnail video={video} sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 400px" /><span className="mini-play"><Play fill="currentColor" size={16}/></span></div>
           <div className="mini-number">0{index + 2} <span>/</span> VIDEO</div>
           <h3>{video.title}</h3>
           <VideoStats video={video} className="mini-stats" />

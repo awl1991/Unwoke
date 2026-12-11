@@ -14,6 +14,8 @@ export type InstagramGridPost = {
 
 /** height / width guesses used until each image reports its real size. */
 const DEFAULT_RATIO = { IMAGE: 1.25, CAROUSEL_ALBUM: 1.25, VIDEO: 1 } as const;
+/** Instagram serves 1080px-wide media; used for width/height attributes so the browser can reserve space before load. */
+const IMAGE_INTRINSIC_WIDTH = 1080;
 /** A post whose height/width is at or below this counts as "short" (square-ish). */
 const SHORT_RATIO = 1.1;
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -140,13 +142,15 @@ export function InstagramGrid({ posts }: { posts: InstagramGridPost[] }) {
     return balanceColumns(ratiosList, metrics.cols, metrics.colWidth, metrics.gap, metrics.extra);
   }, [metrics, posts, ratios]);
 
-  const renderTile = (post: InstagramGridPost) => <a key={post.id} className="news-tile" href={post.permalink} target="_blank" rel="noopener noreferrer" aria-label={post.caption ? `Instagram post: ${post.caption.slice(0, 120)}` : "View Instagram post"}>
+  const renderTile = (post: InstagramGridPost) => <a key={post.id} className="news-tile" href={post.permalink} target="_blank" rel="noopener noreferrer" aria-label={`${post.caption ? `Instagram post: ${post.caption.slice(0, 120)}` : "View Instagram post"}${post.dateLabel ? `. ${post.dateLabel}` : ""} View post`}>
     <span className="news-media">
       {/* eslint-disable-next-line @next/next/no-img-element -- Instagram CDN URLs expire and aren't in next/image remotePatterns */}
       <img
         ref={(img) => { if (img) images.current.set(post.id, img); else images.current.delete(post.id); }}
         src={post.imageUrl}
         alt={post.caption ? post.caption.slice(0, 200) : "Instagram post"}
+        width={IMAGE_INTRINSIC_WIDTH}
+        height={Math.round(IMAGE_INTRINSIC_WIDTH * DEFAULT_RATIO[post.mediaType])}
         loading="lazy"
         decoding="async"
         onLoad={(event) => recordRatio(post.id, event.currentTarget)}
@@ -154,7 +158,7 @@ export function InstagramGrid({ posts }: { posts: InstagramGridPost[] }) {
       {post.mediaType === "VIDEO" && <span className="news-badge" aria-hidden="true"><Play size={12} fill="currentColor"/></span>}
       {post.mediaType === "CAROUSEL_ALBUM" && <span className="news-badge" aria-hidden="true"><Images size={12}/></span>}
     </span>
-    <span className="news-meta"><span>{post.dateLabel}</span><span className="news-meta-link">View post <ArrowUpRight size={12}/></span></span>
+    <span className="news-meta"><span>{post.dateLabel}</span>{" "}<span className="news-meta-link">View post <ArrowUpRight size={12}/></span></span>
   </a>;
 
   // Before measuring (server render + hydration) use plain CSS columns, which already
