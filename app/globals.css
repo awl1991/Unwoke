@@ -291,4 +291,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 .feature-play,.feature-image-button:hover .feature-play{width:68px;height:48px;border:0;background:none;box-shadow:none;transform:translate(-50%,-50%)}
 .feature-play svg{margin-left:0;width:68px;height:48px;filter:drop-shadow(0 4px 14px #0006)}
 .feature-image-button:hover .video-thumb-image{transform:none}
-@media(max-width:650px){.feature-play,.feature-image-button:hover .feature-play{width:56px;height:40px}.feature-play svg{width:56px;height:40px}}
+@media(max-width:650px){.feature-play,.feature-image-button:hover .feature-play{width:56px;height:40px}.feature-play svg{width:56px;height:40px}}.feature-play svg{transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .25s}
+.feature-image-button:hover .feature-play svg,.feature-image-button:focus-visible .feature-play svg{transform:scale(1.08);filter:drop-shadow(0 6px 20px #ff000055) brightness(1.06)}
+.feature-image-button:active .feature-play svg{transform:scale(.97)}
