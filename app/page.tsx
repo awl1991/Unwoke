@@ -58,7 +58,7 @@ export default async function HomePage() {
 
       <section id="connect" className="connect-section section-shell">
         <div className="container">
-          <SectionEyebrow index="02">STAY CONNECTED</SectionEyebrow>
+          <SectionEyebrow index="03">STAY CONNECTED</SectionEyebrow>
           <div className="connect-intro">
             <div><p className="section-overline">EVERY PLATFORM. ONE PLACE.</p><h2>FIND US <em>EVERYWHERE.</em></h2></div>
             <p>Different platforms. Same independent voice. Follow along wherever you like to watch, read, and join the conversation.</p>
@@ -75,7 +75,7 @@ export default async function HomePage() {
 
       <section id="support" className="support-section section-shell">
         <div className="container">
-          <SectionEyebrow index="03">BACK THE CHANNEL</SectionEyebrow>
+          <SectionEyebrow index="04">BACK THE CHANNEL</SectionEyebrow>
           <div className="support-grid">
             <div className="support-main">
               <span className="support-pretitle"><Radio size={17}/> INDEPENDENT MEDIA MATTERS</span>
@@ -102,7 +102,7 @@ export default async function HomePage() {
 
       <section id="contact-form" className="contact-section section-shell">
         <div className="container">
-          <SectionEyebrow index="04">BUSINESS & PARTNERSHIPS</SectionEyebrow>
+          <SectionEyebrow index="05">BUSINESS & PARTNERSHIPS</SectionEyebrow>
           <div className="contact-layout contact-layout--form"><div><span className="contact-prefix"><ShieldCheck size={16}/> OPEN FOR BUSINESS INQUIRIES</span><h2>LET'S MAKE<br/><em>SOMETHING HAPPEN.</em></h2><p>Partnerships, sponsorships, advertising opportunities, and collaborations. Reach out to start a conversation.</p><p className="contact-form-email">Prefer email? <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p></div><ContactForm/></div>
         </div>
       </section>
