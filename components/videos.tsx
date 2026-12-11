@@ -69,7 +69,7 @@ function LitePlayer({ video }: { video: YouTubeVideo }) {
   if (playing) return <InlinePlayer videoId={video.id} title={`Watch latest UnwokeThoughts video: ${video.title}`} autoplay />;
   return <button type="button" className="feature-image-button" onClick={() => setPlaying(true)} aria-label={`Play video: ${video.title}`}>
     <VideoThumbnail video={video} priority className="feature-thumb" />
-    <span className="feature-play"><Play fill="currentColor" size={24} strokeWidth={1.8} /></span>
+    <span className="feature-play"><svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#FF0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
   </button>;
 }
 
@@ -102,7 +102,7 @@ export function Videos({ initialFeed, mode = "featured" }: { initialFeed: VideoF
           ? <LitePlayer key={latest.id} video={latest} />
           : <a className="feature-image-button" href={latest.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${latest.title} on YouTube (embedding disabled)`}>
               <VideoThumbnail video={latest} priority className="feature-thumb" />
-              <span className="feature-play"><Play fill="currentColor" size={24} strokeWidth={1.8} /></span>
+              <span className="feature-play"><svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#FF0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
             </a>}
         <div className="feature-details">
           <div className="feature-meta"><span>NEWEST UPLOAD</span><span>{dateLabel(latest.publishedAt)}</span></div>

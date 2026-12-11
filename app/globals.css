@@ -286,3 +286,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 .news-meta-link{gap:3px}
 }
 /* Instagram news section end */
+
+/* Latest drop: YouTube-style play button, no thumbnail zoom */
+.feature-play,.feature-image-button:hover .feature-play{width:68px;height:48px;border:0;background:none;box-shadow:none;transform:translate(-50%,-50%)}
+.feature-play svg{margin-left:0;width:68px;height:48px;filter:drop-shadow(0 4px 14px #0006)}
+.feature-image-button:hover .video-thumb-image{transform:none}
+@media(max-width:650px){.feature-play,.feature-image-button:hover .feature-play{width:56px;height:40px}.feature-play svg{width:56px;height:40px}}
