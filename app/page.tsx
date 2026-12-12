@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, HeartHandshake, Mail, Radio, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, HeartHandshake, Mail, Radio, ShieldCheck } from "lucide-react";
 import { Header } from "@/components/header";
 import { BrandMark } from "@/components/brand-mark";
 import { BrandIcon } from "@/components/brand-icons";
@@ -59,7 +59,7 @@ export default async function HomePage() {
   };
   return <div id="top" className="site-root">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-    <div className="announcement-bar"><span className="announcement-square"/><span>UNWOKETHOUGHTS</span><span className="announcement-divider">/</span><span>INDEPENDENT NEWS &amp; POLITICAL COMMENTARY</span><span className="announcement-end">SCROLL TO EXPLORE <ArrowDown size={12}/></span></div>
+    <div className="announcement-bar"><span className="announcement-square"/><span>UNWOKETHOUGHTS</span><span className="announcement-divider">/</span><span>INDEPENDENT NEWS &amp; POLITICAL COMMENTARY</span></div>
     <Header />
     <main>
       <section className="hero-section" aria-labelledby="hero-title">
@@ -135,7 +135,7 @@ export default async function HomePage() {
     </main>
     <footer className="site-footer"><div className="container">
       <div className="footer-top"><div><BrandMark compact/><p>INDEPENDENT NEWS.<br/>UNFILTERED COMMENTARY.</p></div><div className="footer-links"><div><span>EXPLORE</span><a href="#top">Home</a><a href="#watch">Videos</a><a href="#connect">Socials</a></div><div><span>MORE</span><a href="#support">Support</a><a href="#contact">Business</a><a href={siteConfig.youtube} target="_blank" rel="noopener noreferrer">YouTube <ArrowUpRight size={12}/></a></div></div></div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} UNWOKETHOUGHTS. ALL RIGHTS RESERVED.</span><span>INDEPENDENT BY DESIGN. <span className="footer-red-star">✳︎</span></span><a href={siteConfig.url}>UNWOKETHOUGHTS.COM <ArrowUpRight size={12}/></a></div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} UNWOKETHOUGHTS. ALL RIGHTS RESERVED.</span><a href={siteConfig.url}>UNWOKETHOUGHTS.COM <ArrowUpRight size={12}/></a></div>
     </div></footer>
   </div>;
 }
