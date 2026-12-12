@@ -284,3 +284,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 @media(max-width:650px){.feature-play,.feature-image-button:hover .feature-play{width:56px;height:40px}.feature-play svg{width:56px;height:40px}}.feature-play svg{transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .25s}
 .feature-image-button:hover .feature-play svg,.feature-image-button:focus-visible .feature-play svg{transform:scale(1.08);filter:drop-shadow(0 6px 20px #ff000055) brightness(1.06)}
 .feature-image-button:active .feature-play svg{transform:scale(.97)}
+/* More to Watch: match the Instagram section's padding, heading spacing and grid gaps */
+.watch-section.section-shell{padding:58px 0 64px}
+.watch-section .section-heading-row{align-items:center;margin:16px 0 22px}
+.watch-section .video-grid{gap:14px}
+.watch-section .mini-number{padding:14px 12px 0}
+.watch-section .mini-video-card h3{padding:0 12px;margin:9px 0 14px}
+.watch-section .mini-stats{margin:0 12px 12px}
+@media(max-width:1024px){
+.watch-section .video-grid{gap:12px}
+}
+@media(max-width:650px){
+.watch-section.section-shell{padding:42px 0 46px}
+.watch-section .section-heading-row{align-items:end;margin:14px 0 18px}
+.watch-section .video-grid{gap:8px}
+.watch-section .mini-number{padding:10px 8px 0}
+.watch-section .mini-video-card h3{padding:0 8px;margin:7px 0 10px}
+.watch-section .mini-stats{margin:0 8px 9px}
+}

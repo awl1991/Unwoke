@@ -104,7 +104,7 @@ export function Videos({ initialFeed, mode = "featured" }: { initialFeed: VideoF
   const others = feed.videos.slice(1, 4);
   return <>
     {mode === "featured" && <div className="feature-frame" id="latest-video">
-      <div className="feature-topline"><span className="red-dot"/><span>THE LATEST DROP</span><span className="feature-topline-right">FROM THE CHANNEL <ArrowUpRight size={14}/></span></div>
+      <div className="feature-topline"><span className="red-dot"/><span>LATEST VIDEO</span><span className="feature-topline-right">FROM THE CHANNEL <ArrowUpRight size={14}/></span></div>
       {latest ? <>
         {latest.embeddable
           ? <LitePlayer key={latest.id} video={latest} />

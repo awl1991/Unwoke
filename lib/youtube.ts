@@ -2,7 +2,7 @@ import "server-only";
 import { siteConfig } from "@/lib/config";
 
 const API_ROOT = "https://www.googleapis.com/youtube/v3";
-const REVALIDATE_SECONDS = 900;
+const REVALIDATE_SECONDS = 300;
 
 export type YouTubeVideo = {
   id: string;
