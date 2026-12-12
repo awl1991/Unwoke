@@ -87,7 +87,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 .text-arrow-link:hover{color:var(--red)}
 /* Shared card treatment: Instagram tiles, YouTube cards, social cards, support cards */
 .news-tile,.mini-video-card,.social-card,.support-small-card{background:var(--surface);border:1px solid var(--card-border);transition:border-color .25s,transform .25s,background .25s}
-.news-tile:hover,.news-tile:focus-visible,.mini-video-card:hover,.mini-video-card:focus-visible,.social-card:hover,.social-card:focus-visible,.support-small-card:hover,.support-small-card:focus-visible{border-color:var(--card-border-hover);transform:translateY(-3px)}
+.news-tile:hover,.news-tile:focus-visible,.mini-video-card:hover,.mini-video-card:focus-visible,.support-small-card:hover,.support-small-card:focus-visible{border-color:var(--card-border-hover);transform:translateY(-3px)}
 .watch-section{background:#0e1217}
 .video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
 .mini-video-card{display:block;overflow:hidden}
@@ -107,7 +107,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 .social-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
 .social-card{min-height:220px;padding:var(--pad-md);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .social-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--social-accent);opacity:.76;transform:scaleX(.18);transform-origin:left;transition:transform .25s}
-.social-card:hover::before{transform:scaleX(1)}
+.social-card:hover::before{transform:scaleX(1)}.social-card:hover,.social-card:focus-visible{transform:translateY(-3px)}
 .social-card-top{display:flex;align-items:flex-start;justify-content:space-between}
 .social-icon{width:53px;height:53px;background:#242a32;border:1px solid #363e49;color:var(--social-accent);display:flex;align-items:center;justify-content:center}
 .social-arrow{color:#8b939e;transition:transform .25s,color .25s}.social-card:hover .social-arrow{transform:translate(3px,-3px);color:white}
