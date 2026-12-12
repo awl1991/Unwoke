@@ -11,6 +11,14 @@ function dateLabel(value: string) {
   return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(value));
 }
 
+/** Same date format as the Instagram tiles: "DEC 11", no year. */
+function shortDateLabel(value: string) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/Chicago" }).format(date);
+}
+
 function compactCount(n: number) {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1).replace(/\.0$/, "")}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 10_000 ? 0 : 1).replace(/\.0$/, "")}K`;
@@ -134,7 +142,7 @@ export function Videos({ initialFeed, mode = "featured" }: { initialFeed: VideoF
           <div className="mini-number">0{index + 2} <span>/</span> VIDEO</div>
           <h3>{video.title}</h3>
           <VideoStats video={video} className="mini-stats" />
-          <div className="mini-meta"><span>{dateLabel(video.publishedAt)}</span><ArrowUpRight size={17}/></div>
+          <span className="news-meta"><span>{shortDateLabel(video.publishedAt)}</span>{" "}<span className="news-meta-link">Watch video <ArrowUpRight size={12}/></span></span>
         </a>)}</div> : <div className="video-empty-state">
           <span className="empty-bars" aria-hidden="true"><i/><i/><i/><i/></span>
           <div><h3>More stories. More perspective.</h3><p>Catch the latest uploads, deep dives, and commentary on the YouTube channel.</p></div>
