@@ -66,18 +66,15 @@ export default async function HomePage() {
         <div className="hero-grid-overlay" aria-hidden="true"/>
         <div className="container hero-inner">
           <div className="hero-copy">
-            <div className="hero-label"><span className="hero-label-number">EST. ONLINE</span><span className="hero-label-line"/><span>THE INDEPENDENT PERSPECTIVE</span></div>
             <h1 id="hero-title">THE NEWS<span className="hero-period">.</span><br/>THE CONTEXT<span className="hero-period">.</span><br/><span className="hero-outline">THE CONVERSATION.</span></h1>
             <p className="hero-subtitle">Independent news. <strong>Unfiltered commentary.</strong><br/>Breaking down the stories shaping America.</p>
             <div className="hero-cta-row">
               <a className="primary-button" href="#connect">EXPLORE PLATFORMS <ArrowRight size={17}/></a>
               <a className="secondary-button" href="#contact"><Mail size={15}/> CONTACT <ArrowRight size={17}/></a>
             </div>
-            <div className="hero-signoff"><span className="small-asterisk">✳︎</span><span>YOUR HUB FOR EVERYTHING<br/>UNWOKETHOUGHTS.</span><span className="signoff-rule"/></div>
           </div>
           <div className="hero-feature"><Videos initialFeed={videos}/></div>
         </div>
-        <div className="hero-bottom-rule container"><span>BEYOND THE HEADLINES</span><span>↓ &nbsp; KEEP SCROLLING</span></div>
       </section>
 
       <Videos initialFeed={videos} mode="recent"/>
@@ -90,8 +87,7 @@ export default async function HomePage() {
         <div className="container">
           <SectionEyebrow index="03">STAY CONNECTED</SectionEyebrow>
           <div className="connect-intro">
-            <div><p className="section-overline">EVERY PLATFORM. ONE PLACE.</p><h2>FIND US <em>EVERYWHERE.</em></h2></div>
-            <p>Different platforms. Same independent voice. Follow along wherever you like to watch, read, and join the conversation.</p>
+            <div><h2>FIND US <em>EVERYWHERE.</em></h2></div>
           </div>
           <div className="social-grid">
             {siteConfig.socials.map((social) => { const stat = audience.platforms.find((p) => p.id === social.id); return <a href={social.url} key={social.id} target="_blank" rel="noopener noreferrer" className={`social-card social-card--${social.id}`} style={{ "--social-accent": social.color } as CSSProperties} aria-description="Opens in a new tab">

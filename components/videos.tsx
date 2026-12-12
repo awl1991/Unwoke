@@ -126,7 +126,7 @@ export function Videos({ initialFeed, mode = "featured" }: { initialFeed: VideoF
       <div className="container">
         <SectionEyebrow index="01">THE CHANNEL</SectionEyebrow>
         <div className="section-heading-row">
-          <div><p className="section-overline">STAY IN THE LOOP</p><h2>MORE TO <em>WATCH.</em></h2></div>
+          <div><h2>MORE TO <em>WATCH.</em></h2></div>
           <a className="text-arrow-link" href={siteConfig.youtube + "/videos"} target="_blank" rel="noopener noreferrer">All videos <ArrowUpRight size={17}/></a>
         </div>
         {others.length ? <div className="video-grid">{others.map((video, index) => <a key={video.id} href={video.url} className="mini-video-card" target="_blank" rel="noopener noreferrer">
