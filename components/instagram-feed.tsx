@@ -25,10 +25,10 @@ export async function InstagramFeed() {
     dateLabel: dateLabel(post.timestamp),
   }));
 
-  return <section id="news" className="news-section" aria-labelledby="news-title">
+  return <section id="news" className="news-section section-shell" aria-labelledby="news-title">
     <div className="container">
       <SectionEyebrow index="02">FROM INSTAGRAM</SectionEyebrow>
-      <div className="section-heading-row news-heading-row">
+      <div className="section-heading-row">
         <h2 id="news-title">LATEST <em>NEWS.</em></h2>
         <a className="text-arrow-link" href={instagramUrl} target="_blank" rel="noopener noreferrer">Follow on Instagram <ArrowUpRight size={15}/></a>
       </div>
