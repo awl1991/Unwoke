@@ -8,6 +8,7 @@ import { siteConfig } from "@/lib/config";
 const nav = [
   { label: "Home", href: "#top" },
   { label: "Watch", href: "#watch" },
+  { label: "News", href: "#news" },
   { label: "Follow", href: "#connect" },
   { label: "Support", href: "#support" },
   { label: "Contact", href: "#contact" },
